@@ -11,10 +11,11 @@
     "seed": "uv run python -m backend.seed",
     "test": "npm run test:backend && npm run test:frontend && npm run test:e2e",
     "test:backend": "uv run pytest backend/tests -v",
-    "test:frontend": "npm run test --workspace=frontend -- --run",
-    "test:e2e": "npm run build --workspace=frontend && uv run pytest e2e -v"
+    "test:frontend": "npm run test --workspace=frontend",
+    "test:e2e": "npm run build --workspace=frontend && npx playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.52.0",
     "concurrently": "^9.1.2"
   }
 }

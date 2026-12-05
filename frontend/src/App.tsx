@@ -1,11 +1,12 @@
 import { Routes, Route } from 'react-router-dom'
-import { useState, useEffect, createContext, useContext, ReactNode } from 'react'
+import { useState, useEffect, createContext, useContext } from 'react'
 import Header from './components/Header'
 import Home from './pages/Home'
 import Product from './pages/Product'
 import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import Confirmation from './pages/Confirmation'
+import OrderLookup from './pages/OrderLookup'
 import AdminProducts from './pages/AdminProducts'
 import AdminOrders from './pages/AdminOrders'
 
@@ -19,7 +20,7 @@ export interface CartItem {
 
 interface CartContextType {
   cart: CartItem[];
-  addToCart: (item: Omit<CartItem, 'quantity'>, stock: number) => void;
+  addToCart: (item: Omit<CartItem, 'quantity'>, stock: number, quantity?: number) => void;
   updateQuantity: (productId: string, quantity: number, stock: number) => void;
   removeFromCart: (productId: string) => void;
   clearCart: () => void;
@@ -57,20 +58,21 @@ export default function App() {
     saveCartToStorage(cart)
   }, [cart])
 
-  const addToCart = (item: Omit<CartItem, 'quantity'>, stock: number) => {
+  const addToCart = (item: Omit<CartItem, 'quantity'>, stock: number, quantity = 1) => {
+    const qtyToAdd = Math.max(1, quantity)
     setCart(prev => {
       const existing = prev.find(i => i.productId === item.productId)
       if (existing) {
-        const newQuantity = Math.min(existing.quantity + 1, stock)
+        const newQuantity = Math.min(existing.quantity + qtyToAdd, stock)
         if (newQuantity === existing.quantity) return prev
-        return prev.map(i => 
-          i.productId === item.productId 
+        return prev.map(i =>
+          i.productId === item.productId
             ? { ...i, quantity: newQuantity }
             : i
         )
       }
       if (stock <= 0) return prev
-      return [...prev, { ...item, quantity: 1 }]
+      return [...prev, { ...item, quantity: Math.min(qtyToAdd, stock) }]
     })
   }
 
@@ -80,8 +82,8 @@ export default function App() {
       return
     }
     const validQuantity = Math.min(quantity, stock)
-    setCart(prev => prev.map(i => 
-      i.productId === productId 
+    setCart(prev => prev.map(i =>
+      i.productId === productId
         ? { ...i, quantity: validQuantity }
         : i
     ))
@@ -113,15 +115,16 @@ export default function App() {
       getCartCount,
       getSubtotal,
     }}>
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <div className="app">
         <Header />
-        <main style={{ flex: 1, padding: '1rem 0' }}>
+        <main style={{ padding: '1.5rem 0 3.5rem' }}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/product/:id" element={<Product />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/confirmation/:orderCode" element={<Confirmation />} />
+            <Route path="/orders/lookup" element={<OrderLookup />} />
             <Route path="/admin/products" element={<AdminProducts />} />
             <Route path="/admin/orders" element={<AdminOrders />} />
           </Routes>

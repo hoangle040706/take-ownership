@@ -3,8 +3,8 @@
 import json
 from pathlib import Path
 from sqlalchemy import delete
-from app.db import engine, metadata, SessionLocal
-from app.models import products, orders, order_items
+from backend.app.db import engine, metadata, SessionLocal
+from backend.app.models import products, orders, order_items
 
 
 def seed_database():
