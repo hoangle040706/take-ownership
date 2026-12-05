@@ -38,3 +38,27 @@
 
 ---
 
+## User Approval
+**Timestamp**: 2026-12-05T00:00:00Z
+**User Message**: "Implement theo đúng docs/TECH_STACK.md và .kiro/steering/structure.md theo thứ tự:
+1. Root package.json (npm install/dev/seed/test), backend FastAPI + SQLite
+   (chỉ dùng SQLAlchemy Core, không raw SQL), mount static /images từ seed/images/,
+   npm run seed nạp 10 SP mẫu và xóa mọi đơn cũ.
+2. Backend rules (tất cả tiền là integer VND; ship 0đ nếu subtotal >= 500000
+   ngược lại 30000; đặt đơn trừ stock và từ chối nếu hết hàng/vượt stock)
+   kèm pytest tests cho shipping & stock.
+3. Store (Home, Product, Cart, Checkout, Confirmation) theo docs/BRAND.md:
+   - phụ kiện có battery: null thì không hiện % pin, không crash;
+   - stock = 0 hiện "Sold out" và không cho mua;
+   - header luôn hiện tổng số lượng unit trong giỏ.
+4. Admin (Products thêm/sửa dùng ảnh sẵn hoặc không ảnh; Orders mới nhất trước).
+5. Vitest + Playwright e2e (e2e/ dùng channel: 'chrome', tự start app và dùng DB test riêng)."
+**Context**: User approved and provided detailed implementation order
+
+---
+
+## Implementation - Part 1: Planning
+**Timestamp**: 2026-12-05T00:00:00Z
+**Context**: DELIVER phase - Implementation stage - Planning
+
+---

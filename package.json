@@ -1,0 +1,20 @@
+{
+  "name": "take-ownership",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["frontend"],
+  "scripts": {
+    "postinstall": "uv sync",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "uv run uvicorn backend.app.main:app --reload --port 8000",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "seed": "uv run python -m backend.seed",
+    "test": "npm run test:backend && npm run test:frontend && npm run test:e2e",
+    "test:backend": "uv run pytest backend/tests -v",
+    "test:frontend": "npm run test --workspace=frontend -- --run",
+    "test:e2e": "npm run build --workspace=frontend && uv run pytest e2e -v"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

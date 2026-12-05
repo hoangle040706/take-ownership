@@ -29,7 +29,7 @@
 | Non-Functional Requirements | SKIPPED | Per user request |
 | Non-Functional Requirements Design | SKIPPED | Per user request |
 | Infrastructure Design | SKIPPED | Per user request |
-| Implementation | PENDING | Single unit |
+| Implementation | IN PROGRESS | Single unit |
 | Build and Verify | PENDING | - |
 | Operate | PLACEHOLDER | - |
 
