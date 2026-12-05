@@ -1,0 +1,88 @@
+:root {
+  /* Brand Colors */
+  --color-primary: #06D6A0;
+  --color-secondary: #FFC145;
+  --color-tertiary: #F78C6B;
+  --color-information: #118AB2;
+  --color-highlight: #EF476F;
+  --color-midnight: #073B4C;
+  --color-sea-mist: #CDD8DB;
+  
+  /* Surfaces */
+  --color-bg: #F0F4F5;
+  --color-card: #FFFFFF;
+  --color-text: #073B4C;
+  --color-text-light: #6B7B8A;
+  
+  /* Fonts */
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-accent: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input, select, textarea {
+  font-family: inherit;
+}
+
+/* Grade Badge Colors */
+.grade-a { background-color: var(--color-primary); color: var(--color-midnight); }
+.grade-b { background-color: var(--color-secondary); color: var(--color-midnight); }
+.grade-c { background-color: var(--color-tertiary); color: var(--color-midnight); }
+.grade-parts { background-color: var(--color-highlight); color: white; }
+
+/* Utility Classes */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.card {
+  background-color: var(--color-card);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.sold-out {
+  opacity: 0.6;
+}
+
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.mt-2 { margin-top: 1rem; }
